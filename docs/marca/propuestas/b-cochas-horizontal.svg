@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" role="img" aria-label="Propuesta Cochas: logo horizontal">
+<g transform="translate(20 20) scale(1.1)"><g fill="none" stroke-linecap="round">
+  <path d="M60 96 A 40 40 0 0 1 140 96" stroke="#4BACC5" stroke-width="14"/>
+  <path d="M30 96 A 70 70 0 0 1 170 96" stroke="#3296B5" stroke-width="14"/>
+  <path d="M4 96 A 96 96 0 0 1 196 96" stroke="#285F87" stroke-width="12"/>
+</g>
+<circle cx="100" cy="96" r="18" fill="#DEAA3F"/>
+<g fill="none" stroke-linecap="round" stroke-width="12">
+  <path d="M14 128 Q35 116 57 128 T100 128 T143 128 T186 128" stroke="#3296B5"/>
+  <path d="M34 156 Q50 146 67 156 T100 156 T133 156 T166 156" stroke="#4BACC5"/>
+  <path d="M60 182 Q70 174 80 182 T100 182 T120 182 T140 182" stroke="#A0CDDC"/>
+</g></g>
+<g font-family="'Plus Jakarta Sans', 'Montserrat', sans-serif" font-weight="800">
+  <text x="290" y="140" font-size="105.0" fill="#091C34" letter-spacing="-2.1">YAUYOS<tspan dx="18.900000000000002" fill="#3296B5" stroke="none" stroke-width="8.4" paint-order="stroke" stroke-linejoin="round">33</tspan></text>
+  <text x="294.2" y="205.10000000000002" font-size="42.0" font-weight="700" fill="#1A4564" letter-spacing="14.700000000000001">TELEVISIÓN</text>
+</g>
+</svg>

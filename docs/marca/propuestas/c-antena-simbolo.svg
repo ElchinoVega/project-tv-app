@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Propuesta Antena andina: símbolo">
+<g transform="translate(10 16) scale(0.9)"><polygon points="8,190 100,58 192,190" fill="#1A4564"/>
+<polygon points="100,58 192,190 116,190" fill="#3296B5"/>
+<polygon points="100,58 80,88 92,82 100,94 108,82 120,88" fill="#F8FAFC"/>
+<path d="M8 190 L40 144 Q70 160 100 150 Q130 140 160 154 L192 190Z" fill="#ACB947"/>
+<path d="M8 190 L24 168 Q62 184 100 172 Q140 160 176 176 L192 190Z" fill="#DEAA3F"/>
+<g stroke="#DEAA3F" stroke-width="5" stroke-linecap="round" fill="none">
+  <path d="M100 60 L100 14"/><path d="M92 60 L100 22 L108 60"/><path d="M94 46 L106 34 M94 34 L106 46"/>
+</g>
+<g fill="none" stroke="#DEAA3F" stroke-width="7" stroke-linecap="round">
+  <path d="M76 6 A 30 30 0 0 0 76 34"/><path d="M124 6 A 30 30 0 0 1 124 34"/>
+  <path d="M60 -4 A 48 48 0 0 0 60 44" stroke="#D28930"/><path d="M140 -4 A 48 48 0 0 1 140 44" stroke="#D28930"/>
+</g>
+<circle cx="100" cy="14" r="7" fill="#DEAA3F"/></g>
+</svg>

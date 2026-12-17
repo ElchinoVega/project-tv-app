@@ -1,0 +1,15 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+captures/
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+# APK original de AppCreator24 (referencia, no se versiona)
+Yauyos33tv.apk
+# Video de referencia (WhatsApp), no se versiona
+VID-*.mp4

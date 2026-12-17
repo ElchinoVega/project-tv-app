@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" role="img" aria-label="Propuesta Cumbre: logo horizontal">
+<g transform="translate(20 20) scale(1.1)"><clipPath id="ca"><polygon points="100,18 186,178 14,178"/></clipPath>
+<g clip-path="url(#ca)">
+  <rect width="200" height="200" fill="#1A4564"/>
+  <rect y="0" width="200" height="58" fill="#F8FAFC"/>
+  <path d="M0 58 L100 82 L200 58 L200 92 L100 116 L0 92Z" fill="#3296B5"/>
+  <path d="M0 106 L100 130 L200 106 L200 128 L100 152 L0 128Z" fill="#ACB947"/>
+  <path d="M0 140 L100 164 L200 140 L200 162 L100 186 L0 162Z" fill="#DEAA3F"/>
+  <polygon points="100,18 186,178 100,178" fill="#091C34" opacity=".22"/>
+</g></g>
+<g font-family="'Plus Jakarta Sans', 'Montserrat', sans-serif" font-weight="800">
+  <text x="290" y="140" font-size="105.0" fill="#091C34" letter-spacing="-2.1">YAUYOS<tspan dx="18.900000000000002" fill="#3296B5" stroke="none" stroke-width="8.4" paint-order="stroke" stroke-linejoin="round">33</tspan></text>
+  <text x="294.2" y="205.10000000000002" font-size="42.0" font-weight="700" fill="#1A4564" letter-spacing="14.700000000000001">TELEVISIÓN</text>
+</g>
+</svg>

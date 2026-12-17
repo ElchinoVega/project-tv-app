@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 300" role="img" aria-label="Yauyos 33, versión azul marino">
+<g transform="translate(10 10) scale(1.4)"><g fill="none" stroke="#091C34" stroke-linecap="round" stroke-width="5">
+    <path d="M27 14 A 14 14 0 0 0 27 34"/><path d="M49 14 A 14 14 0 0 1 49 34"/>
+    <path d="M151 14 A 14 14 0 0 0 151 34"/><path d="M173 14 A 14 14 0 0 1 173 34"/>
+  </g>
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#091C34" stroke-width="8"/>
+  <clipPath id="dm"><circle cx="100" cy="100" r="78"/></clipPath>
+  <g clip-path="url(#dm)">
+    <polygon points="22,128 100,40 178,128" fill="#091C34"/>
+    <polygon points="100,52 88,66 96,63 100,70 104,63 112,66" fill="#FFFFFF"/>
+    <g fill="none" stroke="#091C34" stroke-width="7">
+      <path d="M10 140 Q55 126 100 148"/><path d="M10 160 Q55 146 100 168"/><path d="M10 180 Q55 166 100 188"/>
+      <path d="M190 140 Q145 126 100 148"/><path d="M190 160 Q145 146 100 168"/><path d="M190 180 Q145 166 100 188"/>
+    </g>
+    <path d="M100 134 C 88 146, 116 156, 100 170 S 96 192, 100 200" fill="none" stroke="#FFFFFF" stroke-width="9"/>
+  </g>
+  <circle cx="38" cy="24" r="6" fill="#091C34"/><circle cx="162" cy="24" r="6" fill="#091C34"/></g>
+<g font-family="'Plus Jakarta Sans', 'Montserrat', sans-serif" font-weight="800">
+  <text x="330" y="160" font-size="114.99999999999999" fill="#091C34" letter-spacing="-2.3">YAUYOS<tspan dx="20.7" fill="#091C34" stroke="none" stroke-width="9.2" paint-order="stroke" stroke-linejoin="round">33</tspan></text>
+  <text x="334.6" y="231.3" font-size="46.0" font-weight="700" fill="#091C34" letter-spacing="16.099999999999998">TELEVISIÓN</text>
+</g>
+</svg>

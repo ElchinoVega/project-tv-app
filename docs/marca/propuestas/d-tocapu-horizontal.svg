@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" role="img" aria-label="Propuesta Tocapu: logo horizontal">
+<g transform="translate(20 20) scale(1.1)"><path d="M20 4 H180 V20 H196 V180 H180 V196 H20 V180 H4 V20 H20Z" fill="#DEAA3F"/>
+<path d="M34 18 H166 V34 H182 V166 H166 V182 H34 V166 H18 V34 H34Z" fill="#091C34"/>
+<g fill="#3296B5"><rect x="40" y="40" width="12" height="12"/><rect x="148" y="40" width="12" height="12"/><rect x="40" y="148" width="12" height="12"/><rect x="148" y="148" width="12" height="12"/></g>
+<g fill="#ACB947"><rect x="94" y="26" width="12" height="8"/><rect x="94" y="166" width="12" height="8"/></g>
+<text x="100" y="134" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Montserrat', sans-serif" font-weight="800" font-size="92" fill="#F8FAFC" letter-spacing="-4">33</text></g>
+<g font-family="'Plus Jakarta Sans', 'Montserrat', sans-serif" font-weight="800">
+  <text x="290" y="140" font-size="105.0" fill="#091C34" letter-spacing="-2.1">YAUYOS<tspan dx="18.900000000000002" fill="#3296B5" stroke="none" stroke-width="8.4" paint-order="stroke" stroke-linejoin="round">33</tspan></text>
+  <text x="294.2" y="205.10000000000002" font-size="42.0" font-weight="700" fill="#1A4564" letter-spacing="14.700000000000001">TELEVISIÓN</text>
+</g>
+</svg>

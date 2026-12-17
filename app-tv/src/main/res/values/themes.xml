@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.YauyosTv" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/y_background</item>
+    </style>
+    <color name="y_background">#FF07070B</color>
+</resources>
