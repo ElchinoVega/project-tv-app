@@ -43,7 +43,7 @@ Requisitos: JDK 17 y Android SDK con la plataforma `android-37.2` (compileSdk). 
 
 ## Pendiente (según el plan)
 
-1. Señales reales, logo oficial y feeds RSS.
+1. Señales reales y feeds RSS. Qué falta y cómo conectarla: [docs/transmision.md](docs/transmision.md).
 2. Firebase: notificaciones push («¡Estamos en vivo!») y chat con moderación. Necesita `google-services.json`.
 3. Chromecast.
 4. Publicación: clave de firma propia, política de privacidad, Data Safety, capturas y prueba cerrada en Play Console.
