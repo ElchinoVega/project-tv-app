@@ -66,11 +66,24 @@ icono = f'''<rect width="512" height="512" rx="112" fill="{NAVY}"/>
 icono = icono.replace('{DEAA if False else DEEP}', DEEP)
 save('variantes/icono-app.svg', 512, 512, icono, 'Ícono de app Yauyos 33')
 
-# primer plano del ícono adaptativo (zona segura 66/108)
-save('variantes/icono-monocromo.svg', 512, 512,
-     f'''<polygon points="96,300 256,120 416,300" fill="{WHITE}"/>
-<text x="256" y="420" text-anchor="middle" {FONT} font-weight="800" font-size="150" fill="{WHITE}">33</text>''',
-     'Ícono monocromo Yauyos 33')
+# ícono cuadrado sin esquinas redondeadas: Play Store aplica su propia máscara
+save('variantes/icono-tienda.svg', 512, 512, icono.replace(' rx="112"', ''), 'Ícono de Play Store Yauyos 33')
+
+# capas del ícono adaptativo: lienzo 768 = 108dp; todo lo importante queda en la zona segura (66dp)
+save('variantes/icono-primer-plano.svg', 768, 768, f'''<g transform="translate(384 384) scale(.86) translate(-256 -270)">
+  <polygon points="40,330 256,86 472,330" fill="{DEEP}"/>
+  <polygon points="256,86 472,330 290,330" fill="{TURQ}"/>
+  <polygon points="256,86 206,142 232,132 256,156 280,132 306,142" fill="{WHITE}"/>
+  <path d="M-240 370 L0 300 Q130 262 256 318 L256 800 L-240 800Z" fill="{LIME}"/>
+  <path d="M752 370 L512 300 Q382 262 256 318 L256 800 L752 800Z" fill="{GOLD}"/>
+  <path d="M-240 406 L0 336 Q130 298 256 354 Q382 298 512 336 L752 406 L752 800 L-240 800Z" fill="{NAVY}"/>
+  <text x="253" y="478" text-anchor="middle" {FONT} font-weight="800" font-size="170" fill="{WHITE}" letter-spacing="-6">33</text>
+</g>''', 'Primer plano del ícono adaptativo Yauyos 33')
+
+save('variantes/icono-monocromo.svg', 768, 768, f'''<g transform="translate(384 384) scale(1.2) translate(-256 -270)">
+  <polygon points="96,300 256,120 416,300" fill="{WHITE}"/>
+  <text x="256" y="420" text-anchor="middle" {FONT} font-weight="800" font-size="150" fill="{WHITE}">33</text>
+</g>''', 'Ícono monocromo Yauyos 33')
 
 save('variantes/horizontal-claro.svg', 1040, 300,
      f'<g transform="translate(10 10) scale(1.4)">{EMBLEMA}</g>\n'

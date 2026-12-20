@@ -16,7 +16,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material3.Icon
+import androidx.tv.material3.Icon
 import androidx.compose.runtime.Composable
 
 import androidx.compose.runtime.remember
@@ -57,7 +57,7 @@ fun TvRadioScreen(config: AppConfig, radio: Channel, player: Player?, state: Pla
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(YSpacing.xxl),
         ) {
-            val art = Modifier.size(320.dp).clip(RoundedCornerShape(48.dp)).background(YColors.Indigo)
+            val art = Modifier.size(320.dp).clip(RoundedCornerShape(48.dp)).background(YColors.PrimaryContainer)
             radio.logoUrl?.let { AsyncImage(it, contentDescription = null, contentScale = ContentScale.Crop, modifier = art) }
                 ?: Image(painterResource(DsR.mipmap.ic_launcher_foreground), contentDescription = null, modifier = art)
 
@@ -75,8 +75,8 @@ fun TvRadioScreen(config: AppConfig, radio: Channel, player: Player?, state: Pla
                     onClick = { if (playing) player?.pause() else player?.playChannel(radio) },
                     modifier = Modifier.focusRequester(focus),
                     colors = ButtonDefaults.colors(
-                        containerColor = YColors.Live,
-                        contentColor = YColors.TextPrimary,
+                        containerColor = YColors.Primary,
+                        contentColor = YColors.OnPrimary,
                         focusedContainerColor = YColors.TextPrimary,
                         focusedContentColor = YColors.Background,
                         pressedContainerColor = YColors.Gold,

@@ -9,30 +9,52 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.font.Font as ResFont
 
 /**
- * Tokens de Yauyos 33 TV — «cine oscuro + rojo en vivo».
- * Base: paleta Video Streaming/OTT de ui-ux-pro-max, con un dorado andino como acento propio.
+ * Paleta oficial, medida sobre el logo animado «Yauyos 33 Televisión».
+ * Fuente de verdad de la marca: docs/marca/PALETA.md. No cambiar sin actualizar ese documento.
+ */
+object YBrand {
+    val Navy = Color(0xFF091C34)        // contorno del logo
+    val DeepBlue = Color(0xFF1A4564)    // nevado
+    val AndeanBlue = Color(0xFF285F87)
+    val Turquoise = Color(0xFF3296B5)   // río y ondas
+    val Aqua = Color(0xFF4BACC5)
+    val Ice = Color(0xFFA0CDDC)         // brillos del agua
+    val Gold = Color(0xFFDEAA3F)        // antena y andenes
+    val Amber = Color(0xFFD28930)
+    val Lime = Color(0xFFACB947)        // andenes
+    val White = Color(0xFFF8FAFC)
+}
+
+/**
+ * Colores por función en la interfaz; parten de [YBrand].
  * Todos los pares texto/fondo cumplen contraste WCAG AA (≥ 4.5:1).
  */
 object YColors {
-    val Background = Color(0xFF07070B)
-    val Surface = Color(0xFF111118)
-    val SurfaceRaised = Color(0xFF1A1A24)
-    val SurfaceFocused = Color(0xFF26263A)
-    val Indigo = Color(0xFF1E1B4B)
-    val Outline = Color(0xFF312E81)
+    val Background = YBrand.Navy
+    val Surface = Color(0xFF0E2642)         // marino aclarado
+    val SurfaceRaised = Color(0xFF14304F)   // marino aclarado
+    val SurfaceFocused = YBrand.DeepBlue
+    val SurfaceSelected = YBrand.DeepBlue
+    val Outline = YBrand.AndeanBlue
 
-    val Live = Color(0xFFE11D48)        // rojo «EN VIVO» / acción principal
-    val LiveDim = Color(0xFF9F1239)
-    val Gold = Color(0xFFF5B841)        // dorado andino: acentos, horarios, destacados
+    val Primary = YBrand.Turquoise          // botones, pestaña activa, selección
+    val OnPrimary = YBrand.Navy             // el blanco sobre turquesa no llega a 4.5:1
+    val PrimaryContainer = YBrand.AndeanBlue
+    val Gold = YBrand.Gold                  // horarios y destacados
+    val Lime = YBrand.Lime                  // acento menor
 
-    val TextPrimary = Color(0xFFF8FAFC)
-    val TextSecondary = Color(0xFFB4BCCB)
-    val TextMuted = Color(0xFF8590A3)
+    /** Único color ajeno al logo: reservado para el sello «EN VIVO». */
+    val Live = Color(0xFFE11D48)
+    val OnLive = Color(0xFFFFFFFF)
+
+    val TextPrimary = YBrand.White
+    val TextSecondary = Color(0xFFB9CBD8)
+    val TextMuted = Color(0xFFA0B4C3)
     val FocusRing = Color(0xFFFFFFFF)
 
     /** Velo inferior para leer texto sobre video o fotos. */
     val Scrim = Brush.verticalGradient(0f to Color.Transparent, 1f to Color(0xE6000000))
-    val HeroGlow = Brush.radialGradient(listOf(Color(0x66E11D48), Color.Transparent))
+    val HeroGlow = Brush.radialGradient(listOf(YBrand.Turquoise.copy(alpha = 0.4f), Color.Transparent))
 }
 
 object YSpacing {

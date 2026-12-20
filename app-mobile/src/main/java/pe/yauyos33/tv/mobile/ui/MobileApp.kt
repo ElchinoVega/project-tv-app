@@ -95,9 +95,9 @@ fun MobileApp(inPip: Boolean, onPipEligibleChange: (Boolean) -> Unit) {
                             icon = { Icon(tab.icon, contentDescription = null) },
                             label = { Text(tab.label) },
                             colors = NavigationBarItemDefaults.colors(
-                                selectedIconColor = YColors.TextPrimary,
+                                selectedIconColor = YColors.OnPrimary,
                                 selectedTextColor = YColors.TextPrimary,
-                                indicatorColor = YColors.Live,
+                                indicatorColor = YColors.Primary,
                                 unselectedIconColor = YColors.TextMuted,
                                 unselectedTextColor = YColors.TextMuted,
                             ),

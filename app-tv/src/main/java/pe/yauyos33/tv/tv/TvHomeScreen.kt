@@ -21,7 +21,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Radio
-import androidx.compose.material3.Icon
+import androidx.tv.material3.Icon
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.gestures.BringIntoViewSpec
 import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
@@ -75,7 +75,7 @@ fun TvHomeScreen(
         // Fondo: resplandor rojo suave arriba a la izquierda + degradado índigo.
         Box(
             Modifier.fillMaxSize().background(
-                Brush.linearGradient(listOf(YColors.Indigo.copy(alpha = 0.55f), YColors.Background, YColors.Background)),
+                Brush.linearGradient(listOf(YColors.SurfaceSelected.copy(alpha = 0.55f), YColors.Background, YColors.Background)),
             ),
         )
         Box(Modifier.size(720.dp).background(YColors.HeroGlow))
@@ -104,8 +104,8 @@ fun TvHomeScreen(
                                 onClick = { onWatch(it) },
                                 modifier = Modifier.focusRequester(primaryFocus),
                                 colors = ButtonDefaults.colors(
-                                    containerColor = YColors.Live,
-                                    contentColor = YColors.TextPrimary,
+                                    containerColor = YColors.Primary,
+                                    contentColor = YColors.OnPrimary,
                                     focusedContainerColor = YColors.TextPrimary,
                                     focusedContentColor = YColors.Background,
                                     pressedContainerColor = YColors.Gold,
@@ -204,7 +204,7 @@ private fun ChannelCard(channel: Channel, onClick: () -> Unit) {
         Box(Modifier.fillMaxSize()) {
             (channel.posterUrl ?: channel.logoUrl)?.let {
                 AsyncImage(it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-            } ?: Box(Modifier.fillMaxSize().background(Brush.linearGradient(listOf(YColors.LiveDim, YColors.Indigo))))
+            } ?: Box(Modifier.fillMaxSize().background(Brush.linearGradient(listOf(YColors.Primary, YColors.SurfaceSelected))))
             Box(Modifier.fillMaxSize().background(YColors.Scrim))
             LiveBadge(Modifier.align(Alignment.TopStart).padding(YSpacing.md))
             Column(Modifier.align(Alignment.BottomStart).padding(YSpacing.md)) {
@@ -225,11 +225,11 @@ private fun ScheduleCard(item: ScheduleItem, isOnAir: Boolean) {
         shape = CardDefaults.shape(cardShape),
         scale = CardDefaults.scale(focusedScale = 1.05f),
         border = CardDefaults.border(
-            border = if (isOnAir) Border(BorderStroke(2.dp, YColors.Live), shape = cardShape) else Border.None,
+            border = if (isOnAir) Border(BorderStroke(2.dp, YColors.Primary), shape = cardShape) else Border.None,
             focusedBorder = Border(BorderStroke(3.dp, YColors.FocusRing), shape = cardShape),
         ),
         colors = CardDefaults.colors(
-            containerColor = if (isOnAir) YColors.Indigo else YColors.Surface,
+            containerColor = if (isOnAir) YColors.SurfaceSelected else YColors.Surface,
             focusedContainerColor = YColors.SurfaceFocused,
         ),
     ) {

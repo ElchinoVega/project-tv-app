@@ -98,7 +98,7 @@ fun LiveScreen(config: AppConfig, player: Player?, state: PlayerUiState, immersi
                     Modifier.fillMaxSize().background(YColors.Scrim).clickable { player?.playChannel(channel) },
                     contentAlignment = Alignment.Center,
                 ) {
-                    Surface(shape = RoundedCornerShape(YRadius.pill), color = YColors.Live) {
+                    Surface(shape = RoundedCornerShape(YRadius.pill), color = YColors.Primary) {
                         Row(Modifier.padding(horizontal = 20.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Rounded.PlayArrow, contentDescription = null)
                             Spacer(Modifier.width(YSpacing.sm))
@@ -191,8 +191,8 @@ private fun ChannelChip(channel: Channel, selected: Boolean, onClick: () -> Unit
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(YRadius.md),
-        color = if (selected) YColors.Indigo else YColors.SurfaceRaised,
-        border = if (selected) BorderStroke(2.dp, YColors.Live) else null,
+        color = if (selected) YColors.SurfaceSelected else YColors.SurfaceRaised,
+        border = if (selected) BorderStroke(2.dp, YColors.Primary) else null,
         modifier = Modifier.width(180.dp),
     ) {
         Column(Modifier.padding(YSpacing.md)) {

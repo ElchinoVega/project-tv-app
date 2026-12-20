@@ -52,10 +52,10 @@ fun LiveBadge(modifier: Modifier = Modifier, large: Boolean = false, label: Stri
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Box(Modifier.size(dot).alpha(pulse).clip(CircleShape).background(YColors.TextPrimary))
+        Box(Modifier.size(dot).alpha(pulse).clip(CircleShape).background(YColors.OnLive))
         Text(
             text = label,
-            color = YColors.TextPrimary,
+            color = YColors.OnLive,
             style = TextStyle(
                 fontFamily = JakartaSans,
                 fontWeight = FontWeight.ExtraBold,

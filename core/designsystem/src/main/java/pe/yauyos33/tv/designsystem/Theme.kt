@@ -12,15 +12,15 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 
 private val MobileColors = darkColorScheme(
-    primary = YColors.Live,
-    onPrimary = YColors.TextPrimary,
-    primaryContainer = YColors.LiveDim,
+    primary = YColors.Primary,
+    onPrimary = YColors.OnPrimary,
+    primaryContainer = YColors.PrimaryContainer,
     onPrimaryContainer = YColors.TextPrimary,
     secondary = YColors.Gold,
     onSecondary = YColors.Background,
-    secondaryContainer = YColors.Indigo,
+    secondaryContainer = YColors.SurfaceSelected,
     onSecondaryContainer = YColors.TextPrimary,
-    tertiary = YColors.Gold,
+    tertiary = YColors.Lime,
     background = YColors.Background,
     onBackground = YColors.TextPrimary,
     surface = YColors.Surface,
