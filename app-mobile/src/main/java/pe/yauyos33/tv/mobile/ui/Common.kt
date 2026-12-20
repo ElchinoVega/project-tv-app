@@ -34,7 +34,7 @@ const val PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=pe.yau
 @Composable
 fun LoadingScreen() {
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-        CircularProgressIndicator(color = YColors.Live)
+        CircularProgressIndicator(color = YColors.Primary)
     }
 }
 

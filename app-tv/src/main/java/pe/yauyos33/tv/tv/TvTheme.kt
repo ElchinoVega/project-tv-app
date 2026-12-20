@@ -8,8 +8,8 @@ import pe.yauyos33.tv.designsystem.YColors
 import pe.yauyos33.tv.designsystem.YTypography
 
 private val TvColors = darkColorScheme(
-    primary = YColors.Live,
-    onPrimary = YColors.TextPrimary,
+    primary = YColors.Primary,
+    onPrimary = YColors.OnPrimary,
     secondary = YColors.Gold,
     onSecondary = YColors.Background,
     background = YColors.Background,

@@ -59,7 +59,7 @@ fun ScheduleScreen(config: AppConfig) {
                     selected = d == day,
                     onClick = { day = d },
                     label = { Text(if (d == now.dayOfWeek) "Hoy" else d.getDisplayName(TextStyle.SHORT, Spanish).replaceFirstChar { it.titlecase(Spanish) }) },
-                    colors = FilterChipDefaults.filterChipColors(selectedContainerColor = YColors.Live, selectedLabelColor = YColors.TextPrimary),
+                    colors = FilterChipDefaults.filterChipColors(selectedContainerColor = YColors.Primary, selectedLabelColor = YColors.OnPrimary),
                 )
             }
         }
@@ -78,9 +78,9 @@ fun ScheduleScreen(config: AppConfig) {
 @Composable
 private fun ScheduleRow(item: ScheduleItem, isOnAir: Boolean) {
     Surface(
-        color = if (isOnAir) YColors.Indigo else YColors.Surface,
+        color = if (isOnAir) YColors.SurfaceSelected else YColors.Surface,
         shape = RoundedCornerShape(YRadius.md),
-        border = if (isOnAir) BorderStroke(2.dp, YColors.Live) else null,
+        border = if (isOnAir) BorderStroke(2.dp, YColors.Primary) else null,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Row(Modifier.padding(YSpacing.md), verticalAlignment = Alignment.CenterVertically) {

@@ -75,7 +75,7 @@ fun RadioScreen(config: AppConfig, player: Player?, state: PlayerUiState) {
             if (radio.logoUrl != null) {
                 AsyncImage(radio.logoUrl, contentDescription = radio.name, contentScale = ContentScale.Crop, modifier = artModifier)
             } else {
-                Image(painterResource(DsR.mipmap.ic_launcher_foreground), contentDescription = radio.name, modifier = artModifier.background(YColors.Indigo))
+                Image(painterResource(DsR.mipmap.ic_launcher_foreground), contentDescription = radio.name, modifier = artModifier.background(YColors.PrimaryContainer))
             }
         }
         LiveBadge()
@@ -90,7 +90,7 @@ fun RadioScreen(config: AppConfig, player: Player?, state: PlayerUiState) {
                 onClick = { if (playing) player?.pause() else player?.playChannel(radio) },
                 modifier = Modifier.size(88.dp),
                 shape = CircleShape,
-                colors = IconButtonDefaults.filledIconButtonColors(containerColor = YColors.Live, contentColor = YColors.TextPrimary),
+                colors = IconButtonDefaults.filledIconButtonColors(containerColor = YColors.Primary, contentColor = YColors.OnPrimary),
             ) {
                 Icon(
                     if (playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,

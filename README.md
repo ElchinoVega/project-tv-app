@@ -15,7 +15,7 @@ Reemplaza a la versión generada con AppCreator24 (`Yauyos33tv.apk`, que se cons
 | `app-tv` | App de Android TV (Compose for TV): inicio con estantes, video a pantalla completa y radio. Se navega con el control remoto. |
 | `core/player` | `PlaybackService` (Media3): HLS, audio en segundo plano, controles en la notificación y reconexión automática. |
 | `core/data` | Configuración (canales, radios, grilla, feeds), RSS y `HomeViewModel` compartido. |
-| `core/designsystem` | Tokens de color, tipografía Plus Jakarta Sans (OFL), `LiveBadge`, tema e íconos. |
+| `core/designsystem` | Tokens de color, tipografía Plus Jakarta Sans (OFL), `LiveBadge`, tema e íconos. Paleta oficial en [docs/marca/PALETA.md](docs/marca/PALETA.md). |
 
 ## Cambiar la señal, la radio y la programación
 

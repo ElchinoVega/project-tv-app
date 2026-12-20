@@ -73,7 +73,7 @@ private fun NewsCard(item: NewsItem, onClick: () -> Unit) {
                 Text(
                     listOfNotNull(item.source, item.publishedAt?.take(16)).joinToString(" · "),
                     style = MaterialTheme.typography.labelMedium,
-                    color = YColors.Gold,
+                    color = YColors.Lime,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

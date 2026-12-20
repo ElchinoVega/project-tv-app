@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768" role="img" aria-label="Primer plano del ícono adaptativo Yauyos 33">
+<g transform="translate(384 384) scale(.86) translate(-256 -270)">
+  <polygon points="40,330 256,86 472,330" fill="#1A4564"/>
+  <polygon points="256,86 472,330 290,330" fill="#3296B5"/>
+  <polygon points="256,86 206,142 232,132 256,156 280,132 306,142" fill="#F8FAFC"/>
+  <path d="M-240 370 L0 300 Q130 262 256 318 L256 800 L-240 800Z" fill="#ACB947"/>
+  <path d="M752 370 L512 300 Q382 262 256 318 L256 800 L752 800Z" fill="#DEAA3F"/>
+  <path d="M-240 406 L0 336 Q130 298 256 354 Q382 298 512 336 L752 406 L752 800 L-240 800Z" fill="#091C34"/>
+  <text x="253" y="478" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Montserrat', sans-serif" font-weight="800" font-size="170" fill="#F8FAFC" letter-spacing="-6">33</text>
+</g>
+</svg>
