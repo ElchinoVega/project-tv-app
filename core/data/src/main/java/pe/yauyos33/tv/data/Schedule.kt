@@ -30,6 +30,15 @@ internal fun parseTime(value: String): LocalTime? = runCatching { LocalTime.pars
 fun AppConfig.stationNow(): ZonedDateTime =
     ZonedDateTime.now(runCatching { ZoneId.of(timeZone) }.getOrDefault(ZoneId.of("America/Lima")))
 
+/**
+ * Copia con solo la programación de [channelId]. Los bloques sin canal son de la casa
+ * (el primer canal y las radios), nunca de los canales de terceros.
+ */
+fun AppConfig.forChannel(channelId: String): AppConfig {
+    val own = channelId == channels.firstOrNull()?.id || radios.any { it.id == channelId }
+    return copy(schedule = schedule.filter { it.channelId == channelId || (own && it.channelId.isEmpty()) })
+}
+
 /** Programa al aire ahora mismo según la grilla. */
 fun AppConfig.onAirNow(channelId: String? = null): ScheduleItem? {
     val now = stationNow()

@@ -5,6 +5,7 @@ import android.os.Looper
 import androidx.annotation.OptIn
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
+import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
@@ -47,6 +48,11 @@ class PlaybackService : MediaSessionService() {
 
         player.addListener(object : Player.Listener {
             override fun onPlayerError(error: PlaybackException) = scheduleReconnect(player, error)
+            override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
+                // Canal nuevo, reintentos nuevos: que uno caído no deje sin reconexión al siguiente.
+                retries = 0
+                handler.removeCallbacksAndMessages(null)
+            }
             override fun onPlaybackStateChanged(state: Int) {
                 if (state == Player.STATE_READY) retries = 0
             }

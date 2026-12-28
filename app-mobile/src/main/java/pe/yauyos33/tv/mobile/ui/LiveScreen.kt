@@ -54,6 +54,7 @@ import androidx.core.view.WindowInsetsControllerCompat
 import androidx.media3.common.Player
 import pe.yauyos33.tv.data.AppConfig
 import pe.yauyos33.tv.data.Channel
+import pe.yauyos33.tv.data.forChannel
 import pe.yauyos33.tv.data.onAirAt
 import pe.yauyos33.tv.data.upNext
 import pe.yauyos33.tv.designsystem.LiveBadge
@@ -73,6 +74,9 @@ fun LiveScreen(config: AppConfig, player: Player?, state: PlayerUiState, immersi
     var selectedId by remember { mutableStateOf(channels.firstOrNull { it.id == state.mediaId }?.id ?: channels.first().id) }
     val channel = channels.first { it.id == selectedId }
 
+    // La ficha sigue a lo que suena, también si el cambio viene de fuera de esta pantalla.
+    LaunchedEffect(state.mediaId) { channels.firstOrNull { it.id == state.mediaId }?.let { selectedId = it.id } }
+
     // TV en vivo = abrir y ver. Solo arranca si no hay nada sonando (no corta la radio).
     LaunchedEffect(player) { if (player != null && player.currentMediaItem == null) player.playChannel(channel) }
 
@@ -85,8 +89,9 @@ fun LiveScreen(config: AppConfig, player: Player?, state: PlayerUiState, immersi
 
     val context = LocalContext.current
     val now = rememberStationNow(config)
-    val onAir = config.schedule.onAirAt(now.dayOfWeek, now.toLocalTime(), channel.id)
-    val next = config.upNext()
+    val own = config.forChannel(channel.id)
+    val onAir = own.schedule.onAirAt(now.dayOfWeek, now.toLocalTime(), channel.id)
+    val next = own.upNext()
     val isThisPlaying = state.mediaId == channel.id
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {

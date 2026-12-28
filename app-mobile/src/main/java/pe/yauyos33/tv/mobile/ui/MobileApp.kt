@@ -19,6 +19,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -34,6 +37,7 @@ import androidx.navigation.compose.rememberNavController
 import kotlinx.serialization.Serializable
 import pe.yauyos33.tv.data.HomeViewModel
 import pe.yauyos33.tv.designsystem.YColors
+import pe.yauyos33.tv.player.playChannel
 import pe.yauyos33.tv.player.rememberMediaController
 import pe.yauyos33.tv.player.rememberPlayerUiState
 
@@ -60,6 +64,17 @@ fun MobileApp(inPip: Boolean, onPipEligibleChange: (Boolean) -> Unit) {
     val videoIds = config?.channels?.map { it.id }.orEmpty()
     val playingVideo = playerState.isPlaying && playerState.mediaId in videoIds
     LaunchedEffect(playingVideo) { onPipEligibleChange(playingVideo) }
+
+    // Al abrir la app siempre sale primero el canal de la casa, aunque el servicio siguiera
+    // con otro canal de la vez anterior. La radio no se corta.
+    var opened by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(controller, config) {
+        if (opened || controller == null || config == null) return@LaunchedEffect
+        opened = true
+        val main = config.channels.firstOrNull() ?: return@LaunchedEffect
+        val current = controller.currentMediaItem?.mediaId
+        if (current != main.id && current in videoIds) controller.playChannel(main)
+    }
 
     // Ventana flotante: solo el video.
     if (inPip) {
