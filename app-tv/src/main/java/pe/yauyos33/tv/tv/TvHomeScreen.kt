@@ -19,6 +19,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Radio
 import androidx.tv.material3.Icon
@@ -53,6 +54,7 @@ import pe.yauyos33.tv.data.forDay
 import pe.yauyos33.tv.data.onAirNow
 import pe.yauyos33.tv.data.stationNow
 import pe.yauyos33.tv.designsystem.LiveBadge
+import pe.yauyos33.tv.designsystem.Support
 import pe.yauyos33.tv.designsystem.YColors
 import pe.yauyos33.tv.designsystem.YRadius
 import pe.yauyos33.tv.designsystem.YSpacing
@@ -64,6 +66,7 @@ fun TvHomeScreen(
     playerState: PlayerUiState,
     onWatch: (Channel) -> Unit,
     onListen: (Channel) -> Unit,
+    onSupport: () -> Unit,
 ) {
     val main = config.channels.firstOrNull()
     val onAir = config.onAirNow()
@@ -124,6 +127,11 @@ fun TvHomeScreen(
                                 Spacer(Modifier.width(YSpacing.sm))
                                 Text(if (sounding) "Radio sonando" else "Escuchar radio")
                             }
+                        }
+                        OutlinedButton(onClick = onSupport) {
+                            Icon(Icons.Rounded.Favorite, contentDescription = null)
+                            Spacer(Modifier.width(YSpacing.sm))
+                            Text(Support.ACTION)
                         }
                     }
                 }

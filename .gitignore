@@ -13,3 +13,5 @@ google-services.json
 Yauyos33tv.apk
 # Video de referencia (WhatsApp), no se versiona
 VID-*.mp4
+# Capturas de WhatsApp (la del QR muestra la app del banco), no se versionan
+IMG-*.jpg

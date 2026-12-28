@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -24,6 +25,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Share
@@ -40,6 +42,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -58,6 +61,7 @@ import pe.yauyos33.tv.data.forChannel
 import pe.yauyos33.tv.data.onAirAt
 import pe.yauyos33.tv.data.upNext
 import pe.yauyos33.tv.designsystem.LiveBadge
+import pe.yauyos33.tv.designsystem.Support
 import pe.yauyos33.tv.designsystem.YColors
 import pe.yauyos33.tv.designsystem.YRadius
 import pe.yauyos33.tv.designsystem.YSpacing
@@ -92,6 +96,8 @@ fun LiveScreen(config: AppConfig, player: Player?, state: PlayerUiState, immersi
     val own = config.forChannel(channel.id)
     val onAir = own.schedule.onAirAt(now.dayOfWeek, now.toLocalTime(), channel.id)
     val next = own.upNext()
+    var showSupport by rememberSaveable { mutableStateOf(false) }
+    if (showSupport) SupportSheet(onDismiss = { showSupport = false })
     val isThisPlaying = state.mediaId == channel.id
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
@@ -131,11 +137,19 @@ fun LiveScreen(config: AppConfig, player: Player?, state: PlayerUiState, immersi
                 Text(channel.description, style = MaterialTheme.typography.bodyMedium, color = YColors.TextSecondary)
             }
 
-            Row(Modifier.padding(top = YSpacing.sm), horizontalArrangement = Arrangement.spacedBy(YSpacing.sm)) {
+            FlowRow(Modifier.padding(top = YSpacing.sm), horizontalArrangement = Arrangement.spacedBy(YSpacing.sm)) {
                 FilledTonalButton(onClick = { context.shareApp(config.stationName) }) {
                     Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(YSpacing.sm))
                     Text("Compartir")
+                }
+                // Solo en el canal de la casa: el aporte no es para los demás canales.
+                if (channel.id == channels.first().id) {
+                    OutlinedButton(onClick = { showSupport = true }) {
+                        Icon(Icons.Rounded.Favorite, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(YSpacing.sm))
+                        Text(Support.ACTION)
+                    }
                 }
                 config.social.whatsapp?.let { wa ->
                     OutlinedButton(onClick = { context.openUrl("https://wa.me/${wa.filter(Char::isDigit)}") }) {

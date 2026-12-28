@@ -21,6 +21,7 @@ import pe.yauyos33.tv.player.rememberPlayerUiState
 /** Pantallas de TV: inicio, video a pantalla completa y radio. */
 private sealed interface TvScreen {
     data object Home : TvScreen
+    data object Support : TvScreen
     data class Watch(val channelId: String) : TvScreen
     data class Listen(val radioId: String) : TvScreen
 }
@@ -37,6 +38,7 @@ fun TvApp() {
     val screen: TvScreen = when {
         screenKey.startsWith("watch:") -> TvScreen.Watch(screenKey.removePrefix("watch:"))
         screenKey.startsWith("listen:") -> TvScreen.Listen(screenKey.removePrefix("listen:"))
+        screenKey == "support" -> TvScreen.Support
         else -> TvScreen.Home
     }
 
@@ -52,6 +54,7 @@ fun TvApp() {
             TvScreen.Home -> TvHomeScreen(
                 config = config,
                 playerState = playerState,
+                onSupport = { screenKey = "support" },
                 onWatch = { ch ->
                     controller?.playChannel(ch)
                     screenKey = "watch:${ch.id}"
@@ -61,6 +64,7 @@ fun TvApp() {
                     screenKey = "listen:${r.id}"
                 },
             )
+            TvScreen.Support -> TvSupportScreen(onBack = { screenKey = "home" })
             is TvScreen.Watch -> config.channels.firstOrNull { it.id == screen.channelId }?.let { ch ->
                 TvPlayerScreen(ch, controller, playerState)
             }
