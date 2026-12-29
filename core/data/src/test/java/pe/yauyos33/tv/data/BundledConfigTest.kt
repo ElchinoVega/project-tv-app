@@ -20,6 +20,10 @@ class BundledConfigTest {
         )
     }
 
+    @Test fun shortNamesFitTheTile() {
+        assertEquals(listOf("Y33", "L", "ATV", "DW", "RT", "CGTN"), config.channels.map { it.shortName })
+    }
+
     @Test fun idsAreUniqueAndUrlsUseHttps() {
         val all = config.channels + config.radios
         assertEquals(all.size, all.map { it.id }.toSet().size)

@@ -11,8 +11,10 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -21,11 +23,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.QrCode2
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -45,6 +50,22 @@ import pe.yauyos33.tv.designsystem.Support
 import pe.yauyos33.tv.designsystem.YColors
 import pe.yauyos33.tv.designsystem.YRadius
 import pe.yauyos33.tv.designsystem.YSpacing
+
+/** Franja fija sobre el menú: el apoyo es para toda la app, así que se ve en cualquier pestaña y canal. */
+@Composable
+fun SupportBar(onClick: () -> Unit) {
+    Surface(onClick = onClick, color = YColors.SurfaceSelected, modifier = Modifier.fillMaxWidth()) {
+        Row(
+            Modifier.heightIn(min = 48.dp).padding(horizontal = YSpacing.md, vertical = YSpacing.sm),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(YSpacing.sm),
+        ) {
+            Icon(Icons.Rounded.Favorite, contentDescription = null, tint = YColors.Gold, modifier = Modifier.size(20.dp))
+            Text(Support.ACTION, style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
+            Icon(Icons.Rounded.QrCode2, contentDescription = null, tint = YColors.TextSecondary, modifier = Modifier.size(24.dp))
+        }
+    }
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

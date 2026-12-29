@@ -2,30 +2,28 @@ package pe.yauyos33.tv.mobile.ui
 
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Share
@@ -42,26 +40,32 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.media3.common.Player
+import coil3.compose.AsyncImage
 import pe.yauyos33.tv.data.AppConfig
 import pe.yauyos33.tv.data.Channel
 import pe.yauyos33.tv.data.forChannel
 import pe.yauyos33.tv.data.onAirAt
+import pe.yauyos33.tv.data.shortName
 import pe.yauyos33.tv.data.upNext
 import pe.yauyos33.tv.designsystem.LiveBadge
-import pe.yauyos33.tv.designsystem.Support
+import pe.yauyos33.tv.designsystem.R as DesignR
 import pe.yauyos33.tv.designsystem.YColors
 import pe.yauyos33.tv.designsystem.YRadius
 import pe.yauyos33.tv.designsystem.YSpacing
@@ -96,11 +100,10 @@ fun LiveScreen(config: AppConfig, player: Player?, state: PlayerUiState, immersi
     val own = config.forChannel(channel.id)
     val onAir = own.schedule.onAirAt(now.dayOfWeek, now.toLocalTime(), channel.id)
     val next = own.upNext()
-    var showSupport by rememberSaveable { mutableStateOf(false) }
-    if (showSupport) SupportSheet(onDismiss = { showSupport = false })
     val isThisPlaying = state.mediaId == channel.id
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+    // El video queda fijo: se puede recorrer la lista sin perder la imagen.
+    Column(Modifier.fillMaxSize()) {
         Box(Modifier.background(Color.Black).statusBarsPadding().fillMaxWidth().aspectRatio(16f / 9f)) {
             VideoSurface(player, Modifier.fillMaxSize())
             if (!isThisPlaying) {
@@ -120,65 +123,73 @@ fun LiveScreen(config: AppConfig, player: Player?, state: PlayerUiState, immersi
             }
         }
 
-        Column(Modifier.padding(YSpacing.md), verticalArrangement = Arrangement.spacedBy(YSpacing.sm)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(YSpacing.sm)) {
-                LiveBadge()
-                when {
-                    isThisPlaying && state.hasError -> StatusText("Reconectando…")
-                    isThisPlaying && state.isBuffering -> StatusText("Conectando…")
-                }
-            }
-            Text(channel.name, style = MaterialTheme.typography.headlineMedium)
-            onAir?.let {
-                Text("Ahora: ${it.title}", style = MaterialTheme.typography.titleMedium, color = YColors.Gold)
-                if (it.host.isNotBlank()) Text("Con ${it.host}", style = MaterialTheme.typography.bodyMedium, color = YColors.TextSecondary)
-            }
-            if (channel.description.isNotBlank()) {
-                Text(channel.description, style = MaterialTheme.typography.bodyMedium, color = YColors.TextSecondary)
-            }
-
-            FlowRow(Modifier.padding(top = YSpacing.sm), horizontalArrangement = Arrangement.spacedBy(YSpacing.sm)) {
-                FilledTonalButton(onClick = { context.shareApp(config.stationName) }) {
-                    Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(YSpacing.sm))
-                    Text("Compartir")
-                }
-                // Solo en el canal de la casa: el aporte no es para los demás canales.
-                if (channel.id == channels.first().id) {
-                    OutlinedButton(onClick = { showSupport = true }) {
-                        Icon(Icons.Rounded.Favorite, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(YSpacing.sm))
-                        Text(Support.ACTION)
+        LazyColumn(
+            Modifier.fillMaxWidth().weight(1f),
+            contentPadding = PaddingValues(bottom = YSpacing.lg),
+            verticalArrangement = Arrangement.spacedBy(YSpacing.sm),
+        ) {
+            item(key = "info") {
+                Column(Modifier.padding(YSpacing.md), verticalArrangement = Arrangement.spacedBy(YSpacing.sm)) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(YSpacing.sm)) {
+                        LiveBadge()
+                        when {
+                            isThisPlaying && state.hasError -> StatusText("Reconectando…")
+                            isThisPlaying && state.isBuffering -> StatusText("Conectando…")
+                        }
                     }
-                }
-                config.social.whatsapp?.let { wa ->
-                    OutlinedButton(onClick = { context.openUrl("https://wa.me/${wa.filter(Char::isDigit)}") }) {
-                        Text("Escríbenos por WhatsApp")
+                    Text(channel.name, style = MaterialTheme.typography.headlineMedium)
+                    onAir?.let {
+                        Text("Ahora: ${it.title}", style = MaterialTheme.typography.titleMedium, color = YColors.Gold)
+                        if (it.host.isNotBlank()) Text("Con ${it.host}", style = MaterialTheme.typography.bodyMedium, color = YColors.TextSecondary)
                     }
+                    if (channel.description.isNotBlank()) {
+                        Text(channel.description, style = MaterialTheme.typography.bodyMedium, color = YColors.TextSecondary)
+                    }
+
+                    FlowRow(Modifier.padding(top = YSpacing.sm), horizontalArrangement = Arrangement.spacedBy(YSpacing.sm)) {
+                        FilledTonalButton(onClick = { context.shareApp(config.stationName) }) {
+                            Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(YSpacing.sm))
+                            Text("Compartir")
+                        }
+                        config.social.whatsapp?.let { wa ->
+                            OutlinedButton(onClick = { context.openUrl("https://wa.me/${wa.filter(Char::isDigit)}") }) {
+                                Text("Escríbenos por WhatsApp")
+                            }
+                        }
+                    }
+
+                    next?.let { NextUpCard(it.start, it.title) }
                 }
             }
 
-            next?.let { NextUpCard(it.start, it.title) }
-        }
-
-        if (channels.size > 1) {
-            Text(
-                "Más canales",
-                style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.padding(horizontal = YSpacing.md, vertical = YSpacing.sm),
-            )
-            LazyRow(
-                contentPadding = PaddingValues(horizontal = YSpacing.md),
-                horizontalArrangement = Arrangement.spacedBy(YSpacing.sm),
-            ) {
+            if (channels.size > 1) {
+                item(key = "titulo") {
+                    Text(
+                        "Canales en vivo",
+                        style = MaterialTheme.typography.titleLarge,
+                        modifier = Modifier.padding(horizontal = YSpacing.md).semantics { heading() },
+                    )
+                }
                 items(channels, key = { it.id }) { ch ->
-                    ChannelChip(ch, selected = ch.id == selectedId) {
-                        selectedId = ch.id
-                        player?.playChannel(ch)
-                    }
+                    val selected = ch.id == selectedId
+                    ChannelRow(
+                        channel = ch,
+                        isHome = ch.id == channels.first().id,
+                        selected = selected,
+                        status = when {
+                            !selected || !isThisPlaying -> null
+                            state.hasError -> "Reconectando…"
+                            state.isBuffering -> "Conectando…"
+                            else -> "Viendo ahora"
+                        },
+                        onClick = {
+                            selectedId = ch.id
+                            player?.playChannel(ch)
+                        },
+                    )
                 }
             }
-            Spacer(Modifier.height(YSpacing.lg))
         }
     }
 }
@@ -205,23 +216,66 @@ private fun NextUpCard(start: String, title: String) {
     }
 }
 
+/** Fila de canal: miniatura, nombre y estado. Toda la fila se puede tocar. */
 @Composable
-private fun ChannelChip(channel: Channel, selected: Boolean, onClick: () -> Unit) {
+private fun ChannelRow(channel: Channel, isHome: Boolean, selected: Boolean, status: String?, onClick: () -> Unit) {
     Surface(
+        selected = selected,
         onClick = onClick,
         shape = RoundedCornerShape(YRadius.md),
         color = if (selected) YColors.SurfaceSelected else YColors.SurfaceRaised,
         border = if (selected) BorderStroke(2.dp, YColors.Primary) else null,
-        modifier = Modifier.width(180.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = YSpacing.md),
     ) {
-        Column(Modifier.padding(YSpacing.md)) {
-            Text(channel.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(
-                channel.description.ifBlank { "En vivo" },
-                style = MaterialTheme.typography.bodySmall,
-                color = YColors.TextSecondary,
+        Row(
+            Modifier.padding(YSpacing.sm),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(YSpacing.md),
+        ) {
+            ChannelTile(channel, isHome)
+            Column(Modifier.weight(1f)) {
+                Text(channel.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    status ?: channel.description.ifBlank { "En vivo" },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (status != null) YColors.Gold else YColors.TextSecondary,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            Icon(
+                if (selected) Icons.Rounded.GraphicEq else Icons.Rounded.PlayArrow,
+                contentDescription = null,
+                tint = if (selected) YColors.Gold else YColors.TextMuted,
+                modifier = Modifier.padding(end = YSpacing.sm).size(24.dp),
+            )
+        }
+    }
+}
+
+/** Miniatura 16:9: logo si la configuración lo trae; si no, emblema de la casa o siglas. */
+@Composable
+private fun ChannelTile(channel: Channel, isHome: Boolean) {
+    Box(
+        Modifier.width(96.dp).aspectRatio(16f / 9f).clip(RoundedCornerShape(YRadius.sm))
+            .background(if (isHome) YColors.Background else YColors.PrimaryContainer),
+        contentAlignment = Alignment.Center,
+    ) {
+        val logo = channel.logoUrl
+        when {
+            logo != null -> AsyncImage(logo, contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize())
+            isHome -> Image(
+                painterResource(DesignR.mipmap.ic_launcher_foreground),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize(),
+            )
+            else -> Text(
+                channel.shortName,
+                style = MaterialTheme.typography.titleLarge,
+                color = YColors.TextPrimary,
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.clearAndSetSemantics { },
             )
         }
     }

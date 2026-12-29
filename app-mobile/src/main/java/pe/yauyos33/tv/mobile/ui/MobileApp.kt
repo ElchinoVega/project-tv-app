@@ -3,6 +3,7 @@ package pe.yauyos33.tv.mobile.ui
 import android.content.res.Configuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -89,34 +90,40 @@ fun MobileApp(inPip: Boolean, onPipEligibleChange: (Boolean) -> Unit) {
     val onLiveTab = destination?.hasRoute(LiveRoute::class) != false
     val immersive = landscape && onLiveTab
 
+    var showSupport by rememberSaveable { mutableStateOf(false) }
+    if (showSupport) SupportSheet(onDismiss = { showSupport = false })
+
     Scaffold(
         containerColor = YColors.Background,
         // Cada pantalla maneja la barra de estado (el video va pegado arriba).
         contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0),
         bottomBar = {
             if (!immersive) {
-                NavigationBar(containerColor = YColors.Surface, tonalElevation = androidx.compose.ui.unit.Dp(0f)) {
-                    Tab.entries.forEach { tab ->
-                        val selected = destination?.hasRoute(tab.route::class) == true
-                        NavigationBarItem(
-                            selected = selected,
-                            onClick = {
-                                nav.navigate(tab.route) {
-                                    popUpTo(nav.graph.findStartDestination().id) { saveState = true }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
-                            },
-                            icon = { Icon(tab.icon, contentDescription = null) },
-                            label = { Text(tab.label) },
-                            colors = NavigationBarItemDefaults.colors(
-                                selectedIconColor = YColors.OnPrimary,
-                                selectedTextColor = YColors.TextPrimary,
-                                indicatorColor = YColors.Primary,
-                                unselectedIconColor = YColors.TextMuted,
-                                unselectedTextColor = YColors.TextMuted,
-                            ),
-                        )
+                Column {
+                    SupportBar(onClick = { showSupport = true })
+                    NavigationBar(containerColor = YColors.Surface, tonalElevation = androidx.compose.ui.unit.Dp(0f)) {
+                        Tab.entries.forEach { tab ->
+                            val selected = destination?.hasRoute(tab.route::class) == true
+                            NavigationBarItem(
+                                selected = selected,
+                                onClick = {
+                                    nav.navigate(tab.route) {
+                                        popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+                                        launchSingleTop = true
+                                        restoreState = true
+                                    }
+                                },
+                                icon = { Icon(tab.icon, contentDescription = null) },
+                                label = { Text(tab.label) },
+                                colors = NavigationBarItemDefaults.colors(
+                                    selectedIconColor = YColors.OnPrimary,
+                                    selectedTextColor = YColors.TextPrimary,
+                                    indicatorColor = YColors.Primary,
+                                    unselectedIconColor = YColors.TextMuted,
+                                    unselectedTextColor = YColors.TextMuted,
+                                ),
+                            )
+                        }
                     }
                 }
             }
