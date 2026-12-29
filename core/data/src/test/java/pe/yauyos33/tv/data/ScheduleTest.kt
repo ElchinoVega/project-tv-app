@@ -32,6 +32,18 @@ class ScheduleTest {
         assertEquals(listOf("Mañanero", "Trasnoche"), grid.forDay(DayOfWeek.MONDAY).map { it.title })
     }
 
+    @Test fun scheduleWithoutChannelBelongsToTheStationOnly() {
+        val cfg = AppConfig(
+            stationName = "Yauyos",
+            channels = listOf(Channel("yauyos", "Yauyos", "u"), Channel("dw", "DW", "u")),
+            radios = listOf(Channel("radio", "Radio", "u")),
+            schedule = grid + ScheduleItem(1, "10:00", "11:00", "Propio de DW", channelId = "dw"),
+        )
+        assertEquals(grid, cfg.forChannel("yauyos").schedule)
+        assertEquals(grid, cfg.forChannel("radio").schedule)
+        assertEquals(listOf("Propio de DW"), cfg.forChannel("dw").schedule.map { it.title })
+    }
+
     @Test fun decodesBundledConfigShape() {
         val cfg = ConfigRepository.decode(
             """{"stationName":"X","channels":[{"id":"a","name":"A","streamUrl":"u","type":"audio"}],"extra":1}"""

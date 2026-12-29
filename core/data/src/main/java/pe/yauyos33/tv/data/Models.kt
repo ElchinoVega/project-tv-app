@@ -27,6 +27,16 @@ data class Channel(
     val type: StreamType = StreamType.VIDEO,
 )
 
+/** Siglas para la miniatura cuando no hay logo: «ATV», «DW», «Y33», «L». */
+val Channel.shortName: String
+    get() {
+        val words = name.trim().split(Regex("\\s+"))
+        val first = words.first()
+        if (first.length <= 4) return first.uppercase()
+        val number = words.drop(1).firstOrNull { it.all(Char::isDigit) }.orEmpty()
+        return first.take(1).uppercase() + number
+    }
+
 @Serializable
 enum class StreamType {
     @SerialName("video") VIDEO,

@@ -43,6 +43,9 @@ fun Player.playChannel(channel: Channel) {
         play()
         return
     }
+    // Libera el decodificador: reutilizarlo entre canales de distinta resolución puede dejar
+    // el video encogido sobre la imagen del canal anterior.
+    stop()
     setMediaItem(channel.toMediaItem())
     prepare()
     play()

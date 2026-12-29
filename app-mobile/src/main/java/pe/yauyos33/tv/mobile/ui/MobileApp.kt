@@ -3,6 +3,7 @@ package pe.yauyos33.tv.mobile.ui
 import android.content.res.Configuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -19,6 +20,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -34,6 +38,7 @@ import androidx.navigation.compose.rememberNavController
 import kotlinx.serialization.Serializable
 import pe.yauyos33.tv.data.HomeViewModel
 import pe.yauyos33.tv.designsystem.YColors
+import pe.yauyos33.tv.player.playChannel
 import pe.yauyos33.tv.player.rememberMediaController
 import pe.yauyos33.tv.player.rememberPlayerUiState
 
@@ -61,6 +66,17 @@ fun MobileApp(inPip: Boolean, onPipEligibleChange: (Boolean) -> Unit) {
     val playingVideo = playerState.isPlaying && playerState.mediaId in videoIds
     LaunchedEffect(playingVideo) { onPipEligibleChange(playingVideo) }
 
+    // Al abrir la app siempre sale primero el canal de la casa, aunque el servicio siguiera
+    // con otro canal de la vez anterior. La radio no se corta.
+    var opened by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(controller, config) {
+        if (opened || controller == null || config == null) return@LaunchedEffect
+        opened = true
+        val main = config.channels.firstOrNull() ?: return@LaunchedEffect
+        val current = controller.currentMediaItem?.mediaId
+        if (current != main.id && current in videoIds) controller.playChannel(main)
+    }
+
     // Ventana flotante: solo el video.
     if (inPip) {
         VideoSurface(controller, Modifier.fillMaxSize().background(Color.Black), useController = false)
@@ -74,34 +90,40 @@ fun MobileApp(inPip: Boolean, onPipEligibleChange: (Boolean) -> Unit) {
     val onLiveTab = destination?.hasRoute(LiveRoute::class) != false
     val immersive = landscape && onLiveTab
 
+    var showSupport by rememberSaveable { mutableStateOf(false) }
+    if (showSupport) SupportSheet(onDismiss = { showSupport = false })
+
     Scaffold(
         containerColor = YColors.Background,
         // Cada pantalla maneja la barra de estado (el video va pegado arriba).
         contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0),
         bottomBar = {
             if (!immersive) {
-                NavigationBar(containerColor = YColors.Surface, tonalElevation = androidx.compose.ui.unit.Dp(0f)) {
-                    Tab.entries.forEach { tab ->
-                        val selected = destination?.hasRoute(tab.route::class) == true
-                        NavigationBarItem(
-                            selected = selected,
-                            onClick = {
-                                nav.navigate(tab.route) {
-                                    popUpTo(nav.graph.findStartDestination().id) { saveState = true }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
-                            },
-                            icon = { Icon(tab.icon, contentDescription = null) },
-                            label = { Text(tab.label) },
-                            colors = NavigationBarItemDefaults.colors(
-                                selectedIconColor = YColors.OnPrimary,
-                                selectedTextColor = YColors.TextPrimary,
-                                indicatorColor = YColors.Primary,
-                                unselectedIconColor = YColors.TextMuted,
-                                unselectedTextColor = YColors.TextMuted,
-                            ),
-                        )
+                Column {
+                    SupportBar(onClick = { showSupport = true })
+                    NavigationBar(containerColor = YColors.Surface, tonalElevation = androidx.compose.ui.unit.Dp(0f)) {
+                        Tab.entries.forEach { tab ->
+                            val selected = destination?.hasRoute(tab.route::class) == true
+                            NavigationBarItem(
+                                selected = selected,
+                                onClick = {
+                                    nav.navigate(tab.route) {
+                                        popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+                                        launchSingleTop = true
+                                        restoreState = true
+                                    }
+                                },
+                                icon = { Icon(tab.icon, contentDescription = null) },
+                                label = { Text(tab.label) },
+                                colors = NavigationBarItemDefaults.colors(
+                                    selectedIconColor = YColors.OnPrimary,
+                                    selectedTextColor = YColors.TextPrimary,
+                                    indicatorColor = YColors.Primary,
+                                    unselectedIconColor = YColors.TextMuted,
+                                    unselectedTextColor = YColors.TextMuted,
+                                ),
+                            )
+                        }
                     }
                 }
             }
